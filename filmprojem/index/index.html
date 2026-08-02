@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>MoodMovie - Ruh Haline Göre Film</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="overlay">
+        <section id="step-mood" class="step">
+            <h1 class="fade-in">Nasıl Hissediyorsun?</h1>
+            <div class="emoji-container">
+                <div class="emoji-wrapper" onclick="selectMood('Mutlu')">
+                    <span class="emoji">😊</span>
+                    <p>Mutlu</p>
+                </div>
+                <div class="emoji-wrapper" onclick="selectMood('Üzgün')">
+                    <span class="emoji">😔</span>
+                    <p>Üzgün</p>
+                </div>
+                <div class="emoji-wrapper" onclick="selectMood('Korku')">
+                    <span class="emoji">😱</span>
+                    <p>Korku</p>
+                </div>
+                <div class="emoji-wrapper" onclick="selectMood('Heyecanlı')">
+                    <span class="emoji">⚡</span>
+                    <p>Heyecanlı</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="step-time" class="step hidden">
+            <h1 class="fade-in">Müsait Olduğun Süre (Dakika)</h1>
+            <div class="picker-container">
+                <div class="time-picker" id="timePicker">
+                    </div>
+            </div>
+            <button class="action-btn" onclick="showMovies()">Filmleri Getir</button>
+        </section>
+
+        <section id="step-results" class="step hidden">
+            <h1 id="result-title">Sana Özel Öneriler</h1>
+            <div class="movie-row" id="movieRow">
+                </div>
+            <button class="back-btn" onclick="location.reload()">Başa Dön</button>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+body, html {
+    margin: 0; padding: 0;
+    background-color: #000;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+.overlay {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #1a1a1a 0%, #000 100%);
+}
+
+.step { text-align: center; width: 100%; transition: opacity 0.5s; }
+.hidden { display: none; }
+
+/* Emoji Parlama Efekti */
+.emoji-container { display: flex; justify-content: center; gap: 30px; margin-top: 50px; }
+.emoji-wrapper { cursor: pointer; transition: 0.3s; }
+.emoji { font-size: 80px; display: block; filter: grayscale(50%); transition: 0.4s; }
+
+.emoji-wrapper:hover .emoji {
+    filter: grayscale(0%);
+    transform: scale(1.3);
+    text-shadow: 0 0 20px #ffcc00, 0 0 40px #ffaa00; /* Sarımsı Parlama */
+}
+
+/* Sarmal Dakika Seçici */
+.picker-container {
+    height: 200px;
+    overflow-y: scroll;
+    width: 200px;
+    margin: 30px auto;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+}
+.picker-container::-webkit-scrollbar { display: none; }
+
+.time-item {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #555;
+    scroll-snap-align: center;
+    transition: 0.3s;
+}
+.time-item.selected { color: white; font-size: 32px; font-weight: bold; }
+
+/* Netflix Tarzı Kartlar */
+.movie-row {
+    display: flex;
+    gap: 20px;
+    padding: 60px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.movie-card {
+    min-width: 250px;
+    height: 370px;
+    background: #141414;
+    border-radius: 8px;
+    position: relative;
+    transition: transform 0.4s ease;
+    cursor: pointer;
+    border: 1px solid #333;
+}
+
+.movie-card:hover { transform: scale(1.2); z-index: 10; }
+
+.movie-details {
+    position: absolute;
+    bottom: 0;
+    background: rgba(0,0,0,0.9);
+    padding: 15px;
+    opacity: 0;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.movie-card:hover .movie-details { opacity: 1; }
+
+.action-btn {
+    background: #e50914; color: white; border: none;
+    padding: 12px 30px; font-size: 18px; cursor: pointer; border-radius: 4px;
+}
